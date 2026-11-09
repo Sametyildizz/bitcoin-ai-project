@@ -1,0 +1,238 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="2320" viewBox="0 0 1600 2320" role="img" aria-labelledby="title desc">
+  <title id="title">Bitcoin LSTM Tahmin Sistemi Akış Diyagramı</title>
+  <desc id="desc">Kod tabanındaki veri indirme, ön işleme, LSTM eğitimi, model kaydetme, test tahmini, metrik hesaplama ve grafik üretme adımlarını gösteren akış diyagramı.</desc>
+  <defs>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#0f172a" flood-opacity="0.12"/>
+    </filter>
+    <marker id="arrow" markerWidth="18" markerHeight="18" refX="14" refY="9" orient="auto" markerUnits="strokeWidth">
+      <path d="M2,2 L16,9 L2,16 Z" fill="#334155"/>
+    </marker>
+    <marker id="arrowData" markerWidth="18" markerHeight="18" refX="14" refY="9" orient="auto" markerUnits="strokeWidth">
+      <path d="M2,2 L16,9 L2,16 Z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrowTrain" markerWidth="18" markerHeight="18" refX="14" refY="9" orient="auto" markerUnits="strokeWidth">
+      <path d="M2,2 L16,9 L2,16 Z" fill="#7c3aed"/>
+    </marker>
+    <marker id="arrowEval" markerWidth="18" markerHeight="18" refX="14" refY="9" orient="auto" markerUnits="strokeWidth">
+      <path d="M2,2 L16,9 L2,16 Z" fill="#059669"/>
+    </marker>
+    <style>
+      .bg { fill: #f8fafc; }
+      .title { font: 800 38px "Segoe UI", Arial, sans-serif; fill: #0f172a; letter-spacing: 0; }
+      .subtitle { font: 400 24px "Segoe UI", Arial, sans-serif; fill: #475569; letter-spacing: 0; }
+      .lane-title { font: 800 24px "Segoe UI", Arial, sans-serif; fill: #0f172a; letter-spacing: 0; }
+      .box-title { font: 800 25px "Segoe UI", Arial, sans-serif; fill: #0f172a; letter-spacing: 0; }
+      .box-text { font: 400 20px "Segoe UI", Arial, sans-serif; fill: #334155; letter-spacing: 0; }
+      .small { font: 600 17px "Segoe UI", Arial, sans-serif; fill: #475569; letter-spacing: 0; }
+      .file { font: 700 16px "Consolas", "Courier New", monospace; fill: #1e293b; letter-spacing: 0; }
+      .badge { font: 800 16px "Segoe UI", Arial, sans-serif; fill: #ffffff; letter-spacing: 0; }
+      .arrow { stroke: #334155; stroke-width: 4; fill: none; marker-end: url(#arrow); stroke-linecap: round; stroke-linejoin: round; }
+      .arrow-data { stroke: #2563eb; stroke-width: 4; fill: none; marker-end: url(#arrowData); stroke-linecap: round; stroke-linejoin: round; }
+      .arrow-train { stroke: #7c3aed; stroke-width: 4; fill: none; marker-end: url(#arrowTrain); stroke-linecap: round; stroke-linejoin: round; }
+      .arrow-eval { stroke: #059669; stroke-width: 4; fill: none; marker-end: url(#arrowEval); stroke-linecap: round; stroke-linejoin: round; }
+      .dash { stroke-dasharray: 12 10; }
+    </style>
+  </defs>
+
+  <rect class="bg" width="1600" height="2200"/>
+
+  <rect x="70" y="62" width="1460" height="188" rx="28" fill="#ffffff" filter="url(#shadow)"/>
+  <text x="115" y="128" class="title">Bitcoin LSTM Tahmin Sistemi Akışı</text>
+  <text x="115" y="172" class="subtitle">Kod akışı: yfinance -> ön işleme -> LSTM -> kayıt -> test -> metrik/grafik</text>
+  <text x="115" y="214" class="small">Kaynak dosyalar: bitcoinAIprojesi.py, veri_isleme.py, model_egitimi.py, tahmin_test.py</text>
+
+  <g transform="translate(1045,94)">
+    <rect x="0" y="0" width="445" height="125" rx="18" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2"/>
+    <text x="22" y="34" class="lane-title">Renk Paleti</text>
+    <rect x="24" y="52" width="24" height="24" rx="6" fill="#3b82f6"/><text x="60" y="71" class="small">Veri ve ön işleme</text>
+    <rect x="24" y="86" width="24" height="24" rx="6" fill="#8b5cf6"/><text x="60" y="105" class="small">Model eğitimi</text>
+    <rect x="244" y="52" width="24" height="24" rx="6" fill="#10b981"/><text x="280" y="71" class="small">Test ve değerlendirme</text>
+    <rect x="244" y="86" width="24" height="24" rx="6" fill="#f59e0b"/><text x="280" y="105" class="small">Çıktı ve görselleştirme</text>
+  </g>
+
+  <g id="lanes">
+    <rect x="90" y="310" width="420" height="1970" rx="24" fill="#eff6ff" stroke="#bfdbfe" stroke-width="2"/>
+    <text x="122" y="358" class="lane-title">1. Veri ve Ön İşleme</text>
+    <rect x="540" y="310" width="520" height="1970" rx="24" fill="#f5f3ff" stroke="#ddd6fe" stroke-width="2"/>
+    <text x="572" y="358" class="lane-title">2. LSTM Eğitim Hattı</text>
+    <rect x="1090" y="310" width="420" height="1970" rx="24" fill="#ecfdf5" stroke="#bbf7d0" stroke-width="2"/>
+    <text x="1122" y="358" class="lane-title">3. Test, Metrik ve Çıktı</text>
+  </g>
+
+  <g id="start">
+    <rect x="655" y="260" width="290" height="78" rx="39" fill="#0f172a" filter="url(#shadow)"/>
+    <text x="720" y="309" class="badge">BAŞLAT</text>
+  </g>
+
+  <path class="arrow" d="M800 338 L1040 338 L1040 484 L984 484"/>
+
+  <g id="connectivity-check">
+    <rect x="160" y="420" width="320" height="128" rx="18" fill="#ffffff" stroke="#93c5fd" stroke-width="3" filter="url(#shadow)"/>
+    <rect x="160" y="420" width="320" height="38" rx="18" fill="#3b82f6"/>
+    <text x="184" y="445" class="badge">Veri Bağlantısı Kontrolü</text>
+    <text x="184" y="492" class="box-text">BTC-USD için 1 günlük</text>
+    <text x="184" y="520" class="box-text">örnek veri indirilir.</text>
+    <text x="184" y="545" class="file">bitcoinAIprojesi.py</text>
+  </g>
+
+  <g id="download">
+    <rect x="620" y="420" width="360" height="128" rx="18" fill="#ffffff" stroke="#93c5fd" stroke-width="3" filter="url(#shadow)"/>
+    <rect x="620" y="420" width="360" height="38" rx="18" fill="#2563eb"/>
+    <text x="644" y="445" class="badge">Tarihsel Veri İndirme</text>
+    <text x="644" y="492" class="box-text">yfinance ile BTC-USD</text>
+    <text x="644" y="520" class="box-text">2020-01-01'den bugüne çekilir.</text>
+    <text x="644" y="545" class="file">veri_isleme.py / model_egitimi.py</text>
+  </g>
+
+  <path class="arrow-data dash" d="M480 484 L620 484"/>
+  <path class="arrow-data" d="M800 548 L800 610"/>
+
+  <g id="close">
+    <rect x="620" y="610" width="360" height="116" rx="18" fill="#ffffff" stroke="#93c5fd" stroke-width="3" filter="url(#shadow)"/>
+    <rect x="620" y="610" width="360" height="38" rx="18" fill="#3b82f6"/>
+    <text x="644" y="635" class="badge">Kapanış Fiyatı Seçimi</text>
+    <text x="644" y="683" class="box-text">df[['Close']] kullanılarak</text>
+    <text x="644" y="711" class="box-text">tek değişkenli fiyat serisi alınır.</text>
+  </g>
+
+  <path class="arrow-data" d="M800 726 L800 790"/>
+
+  <g id="scale">
+    <rect x="620" y="790" width="360" height="128" rx="18" fill="#ffffff" stroke="#93c5fd" stroke-width="3" filter="url(#shadow)"/>
+    <rect x="620" y="790" width="360" height="38" rx="18" fill="#0ea5e9"/>
+    <text x="644" y="815" class="badge">MinMax Normalizasyon</text>
+    <text x="644" y="862" class="box-text">Fiyatlar 0-1 aralığına</text>
+    <text x="644" y="890" class="box-text">ölçeklenir.</text>
+    <text x="644" y="914" class="small">MinMaxScaler(feature_range=(0,1))</text>
+  </g>
+
+  <path class="arrow-data" d="M800 918 L800 982"/>
+
+  <g id="window">
+    <rect x="620" y="982" width="360" height="138" rx="18" fill="#ffffff" stroke="#93c5fd" stroke-width="3" filter="url(#shadow)"/>
+    <rect x="620" y="982" width="360" height="38" rx="18" fill="#2563eb"/>
+    <text x="644" y="1007" class="badge">60 Günlük Pencere</text>
+    <text x="644" y="1054" class="box-text">X: geçmiş 60 gün</text>
+    <text x="644" y="1082" class="box-text">y: sonraki gün fiyatı</text>
+    <text x="644" y="1106" class="small">LSTM girdisi: [örnek, zaman, özellik]</text>
+  </g>
+
+  <path class="arrow-data" d="M800 1120 L800 1184"/>
+
+  <g id="split">
+    <path d="M800 1184 L1010 1245 L800 1306 L590 1245 Z" fill="#ffffff" stroke="#7c3aed" stroke-width="3" filter="url(#shadow)"/>
+    <text x="700" y="1238" class="box-title">Eğitim / Test</text>
+    <text x="694" y="1270" class="box-text">%80 eğitim, %20 test</text>
+  </g>
+
+  <path class="arrow-train" d="M800 1306 L800 1370"/>
+  <path class="arrow-eval" d="M1010 1245 C1150 1245 1190 1245 1230 1245 L1230 1370"/>
+  <text x="870" y="1225" class="small">test tarafı</text>
+
+  <g id="model">
+    <rect x="570" y="1370" width="460" height="176" rx="18" fill="#ffffff" stroke="#c4b5fd" stroke-width="3" filter="url(#shadow)"/>
+    <rect x="570" y="1370" width="460" height="38" rx="18" fill="#8b5cf6"/>
+    <text x="594" y="1395" class="badge">Stacked LSTM Modeli</text>
+    <text x="594" y="1444" class="box-text">LSTM(50, return_sequences=True)</text>
+    <text x="594" y="1472" class="box-text">Dropout(0.2) -> LSTM(50)</text>
+    <text x="594" y="1500" class="box-text">Dropout(0.2) -> Dense(1)</text>
+    <text x="594" y="1532" class="file">model_egitimi.py</text>
+  </g>
+
+  <path class="arrow-train" d="M800 1546 L800 1608"/>
+
+  <g id="compile">
+    <rect x="570" y="1608" width="460" height="126" rx="18" fill="#ffffff" stroke="#c4b5fd" stroke-width="3" filter="url(#shadow)"/>
+    <rect x="570" y="1608" width="460" height="38" rx="18" fill="#7c3aed"/>
+    <text x="594" y="1633" class="badge">Derleme ve Eğitim</text>
+    <text x="594" y="1682" class="box-text">Adam optimizasyonu + MSE kayıp</text>
+    <text x="594" y="1710" class="box-text">Epoch: 10, Batch: 32, Val: 0.1</text>
+  </g>
+
+  <path class="arrow-train" d="M800 1734 L800 1798"/>
+
+  <g id="loss-output">
+    <rect x="570" y="1798" width="460" height="128" rx="18" fill="#ffffff" stroke="#fbbf24" stroke-width="3" filter="url(#shadow)"/>
+    <rect x="570" y="1798" width="460" height="38" rx="18" fill="#f59e0b"/>
+    <text x="594" y="1823" class="badge">Eğitim Performansı Grafiği</text>
+    <text x="594" y="1870" class="box-text">Train loss ve validation loss</text>
+    <text x="594" y="1898" class="box-text">epoch bazında görselleştirilir.</text>
+    <text x="594" y="1922" class="small">Model Eğitim Performansı (Kayıp Grafiği)</text>
+  </g>
+
+  <path class="arrow-train" d="M800 1926 L800 1988"/>
+
+  <g id="save">
+    <rect x="570" y="1988" width="460" height="118" rx="18" fill="#ffffff" stroke="#c4b5fd" stroke-width="3" filter="url(#shadow)"/>
+    <rect x="570" y="1988" width="460" height="38" rx="18" fill="#6d28d9"/>
+    <text x="594" y="2013" class="badge">Model Kaydı</text>
+    <text x="594" y="2060" class="box-text">Eğitilen ağ tahmin için saklanır.</text>
+    <text x="594" y="2094" class="file">bitcoin_lstm_model.h5</text>
+  </g>
+
+  <g id="load-test">
+    <rect x="1130" y="1370" width="340" height="142" rx="18" fill="#ffffff" stroke="#86efac" stroke-width="3" filter="url(#shadow)"/>
+    <rect x="1130" y="1370" width="340" height="38" rx="18" fill="#10b981"/>
+    <text x="1154" y="1395" class="badge">Model ve Test Verisi</text>
+    <text x="1154" y="1444" class="box-text">Kaydedilen model yüklenir.</text>
+    <text x="1154" y="1472" class="box-text">Test setine geçmiş 60 gün eklenir.</text>
+    <text x="1154" y="1506" class="file">tahmin_test.py</text>
+  </g>
+
+  <path class="arrow-eval" d="M1230 1512 L1230 1578"/>
+
+  <g id="predict">
+    <rect x="1130" y="1578" width="340" height="128" rx="18" fill="#ffffff" stroke="#86efac" stroke-width="3" filter="url(#shadow)"/>
+    <rect x="1130" y="1578" width="340" height="38" rx="18" fill="#059669"/>
+    <text x="1154" y="1603" class="badge">Tahmin Üretimi</text>
+    <text x="1154" y="1650" class="box-text">model.predict(X_test)</text>
+    <text x="1154" y="1678" class="box-text">ile normalize tahminler alınır.</text>
+  </g>
+
+  <path class="arrow-eval" d="M1230 1706 L1230 1768"/>
+
+  <g id="inverse">
+    <rect x="1130" y="1768" width="340" height="126" rx="18" fill="#ffffff" stroke="#86efac" stroke-width="3" filter="url(#shadow)"/>
+    <rect x="1130" y="1768" width="340" height="38" rx="18" fill="#14b8a6"/>
+    <text x="1154" y="1793" class="badge">USD Ölçeğine Dönüş</text>
+    <text x="1154" y="1842" class="box-text">inverse_transform ile 0-1</text>
+    <text x="1154" y="1870" class="box-text">aralığı gerçek fiyata çevrilir.</text>
+  </g>
+
+  <path class="arrow-eval" d="M1230 1894 L1230 1958"/>
+
+  <g id="metrics">
+    <rect x="1130" y="1958" width="340" height="142" rx="18" fill="#ffffff" stroke="#86efac" stroke-width="3" filter="url(#shadow)"/>
+    <rect x="1130" y="1958" width="340" height="38" rx="18" fill="#10b981"/>
+    <text x="1154" y="1983" class="badge">Başarı Metrikleri</text>
+    <text x="1154" y="2032" class="box-text">RMSE ve MAE hesaplanır.</text>
+    <text x="1154" y="2060" class="box-text">Gerçek fiyatlar ile tahminler</text>
+    <text x="1154" y="2088" class="box-text">sayısal olarak karşılaştırılır.</text>
+  </g>
+
+  <path class="arrow-eval" d="M1230 2100 L1230 2160"/>
+
+  <g id="final-plot">
+    <rect x="160" y="2135" width="1280" height="134" rx="22" fill="#ffffff" stroke="#fbbf24" stroke-width="3" filter="url(#shadow)"/>
+    <rect x="160" y="2135" width="1280" height="42" rx="22" fill="#f59e0b"/>
+    <text x="190" y="2163" class="badge">Nihai Çıktılar</text>
+    <text x="190" y="2211" class="box-text">Gerçek Bitcoin fiyatı ve LSTM tahmin grafiği oluşturulur; eğitim kayıp grafiği, RMSE ve MAE sonuçları tez çıktısı olarak kullanılır.</text>
+    <text x="190" y="2241" class="small">Çıktı görselleri: "Model Eğitim Performansı (Kayıp Grafiği)" ve "Bitcoin Gerçek Fiyat ve LSTM Modeli Tahmin Karşılaştırması"</text>
+  </g>
+
+  <path class="arrow-train dash" d="M1030 2050 C1082 2050 1082 1440 1130 1440"/>
+
+  <g id="notes">
+    <rect x="128" y="612" width="390" height="430" rx="20" fill="#ffffff" stroke="#bfdbfe" stroke-width="2" filter="url(#shadow)"/>
+    <text x="158" y="654" class="lane-title">Koddan Okunan Ana Parametreler</text>
+    <circle cx="168" cy="696" r="7" fill="#2563eb"/><text x="190" y="703" class="box-text">Varlık: BTC-USD</text>
+    <circle cx="168" cy="736" r="7" fill="#2563eb"/><text x="190" y="743" class="box-text">Başlangıç: 2020-01-01</text>
+    <circle cx="168" cy="776" r="7" fill="#2563eb"/><text x="190" y="783" class="box-text">Özellik: Close fiyatı</text>
+    <circle cx="168" cy="816" r="7" fill="#2563eb"/><text x="190" y="823" class="box-text">Pencere: 60 gün</text>
+    <circle cx="168" cy="856" r="7" fill="#7c3aed"/><text x="190" y="863" class="box-text">Eğitim/Test: %80 / %20</text>
+    <circle cx="168" cy="896" r="7" fill="#7c3aed"/><text x="190" y="903" class="box-text">LSTM katmanı: 2 adet</text>
+    <circle cx="168" cy="936" r="7" fill="#7c3aed"/><text x="190" y="943" class="box-text">Dropout: 0.2</text>
+    <circle cx="168" cy="976" r="7" fill="#10b981"/><text x="190" y="983" class="box-text">Metrikler: RMSE, MAE</text>
+  </g>
+</svg>

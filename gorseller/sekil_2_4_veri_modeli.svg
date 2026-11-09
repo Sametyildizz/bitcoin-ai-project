@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1700" height="1050" viewBox="0 0 1700 1050">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#303030"/>
+    </marker>
+    <style>
+      text { font-family: Helvetica, Arial, sans-serif; fill: #111; }
+      .title { font-size: 36px; font-weight: 500; }
+      .box-title { font-size: 29px; font-weight: 500; }
+      .box-text { font-size: 22px; }
+      .box { stroke: #303030; stroke-width: 2.3; rx: 16; }
+      .user { fill: #e9f2ff; }
+      .topic { fill: #f7f1df; }
+      .slot { fill: #fff3d9; }
+      .content { fill: #e9f8ef; }
+      .data { fill: #f1f1f1; }
+      .audio { fill: #e7f7f7; }
+      .line { fill: none; stroke: #303030; stroke-width: 3; marker-end: url(#arrow); }
+    </style>
+  </defs>
+
+  <rect width="1700" height="1050" fill="#fff"/>
+  <text x="60" y="70" class="title">Başlıca Veri Varlıkları ve İlişkiler</text>
+
+  <rect x="120" y="210" width="260" height="160" class="box user"/>
+  <text x="145" y="255" class="box-title">User</text>
+  <text x="145" y="290" class="box-text">kimlik, profil,</text>
+  <text x="145" y="318" class="box-text">zaman dilimi</text>
+
+  <rect x="520" y="210" width="270" height="160" class="box topic"/>
+  <text x="545" y="255" class="box-title">Topic</text>
+  <text x="545" y="290" class="box-text">konu kataloğu ve</text>
+  <text x="545" y="318" class="box-text">özel kaynaklar</text>
+
+  <rect x="920" y="210" width="250" height="160" class="box topic"/>
+  <text x="945" y="255" class="box-title">Tag</text>
+  <text x="945" y="290" class="box-text">ilgi alanı</text>
+  <text x="945" y="318" class="box-text">etiketleri</text>
+
+  <rect x="120" y="590" width="250" height="160" class="box slot"/>
+  <text x="145" y="635" class="box-title">Slot</text>
+  <text x="145" y="670" class="box-text">günlük üretim</text>
+  <text x="145" y="698" class="box-text">zamanı</text>
+
+  <rect x="520" y="590" width="300" height="160" class="box content"/>
+  <text x="545" y="635" class="box-title">Content</text>
+  <text x="545" y="670" class="box-text">başlık, gövde, durum,</text>
+  <text x="545" y="698" class="box-text">okuma süresi</text>
+
+  <rect x="960" y="590" width="270" height="160" class="box data"/>
+  <text x="985" y="635" class="box-title">Note</text>
+  <text x="985" y="670" class="box-text">kullanıcı notu ve</text>
+  <text x="985" y="698" class="box-text">kayıt ilişkisi</text>
+
+  <rect x="1330" y="590" width="290" height="160" class="box audio"/>
+  <text x="1355" y="635" class="box-title">AudioAsset</text>
+  <text x="1355" y="670" class="box-text">R2 nesne anahtarı</text>
+  <text x="1355" y="698" class="box-text">ve imzalı erişim</text>
+
+  <path d="M380 290 L520 290" class="line"/>
+  <path d="M790 290 L920 290" class="line"/>
+  <path d="M250 370 L250 590" class="line"/>
+  <path d="M655 370 L655 590" class="line"/>
+  <path d="M370 670 L520 670" class="line"/>
+  <path d="M820 670 L960 670" class="line"/>
+  <path d="M1230 670 L1330 670" class="line"/>
+</svg>

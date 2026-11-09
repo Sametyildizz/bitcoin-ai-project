@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1700" height="1050" viewBox="0 0 1700 1050">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#303030"/>
+    </marker>
+    <style>
+      text { font-family: Helvetica, Arial, sans-serif; fill: #111; letter-spacing: 0; }
+      .title { font-size: 36px; font-weight: 500; }
+      .caption { font-size: 22px; fill: #404040; }
+      .box-title { font-size: 28px; font-weight: 500; }
+      .box-text { font-size: 21px; }
+      .small { font-size: 18px; fill: #333; }
+      .box { stroke: #303030; stroke-width: 2.3; rx: 16; }
+      .data { fill: #e9f2ff; }
+      .prep { fill: #f7f1df; }
+      .window { fill: #fff3d9; }
+      .train { fill: #efeaff; }
+      .model { fill: #f1f1f1; }
+      .test { fill: #e9f8ef; }
+      .metric { fill: #e7f7f7; }
+      .output { fill: #fff0df; }
+      .line { fill: none; stroke: #303030; stroke-width: 3; marker-end: url(#arrow); }
+      .dash { stroke-dasharray: 10 8; }
+    </style>
+  </defs>
+
+  <rect width="1700" height="1050" fill="#fff"/>
+  <text x="60" y="70" class="title">Bitcoin LSTM Tahmin Sisteminin Akış Diyagramı</text>
+  <text x="60" y="108" class="caption">Kod tabanına göre veri indirme, ön işleme, model eğitimi, test ve çıktı üretim ilişkileri</text>
+
+  <rect x="95" y="205" width="285" height="165" class="box data"/>
+  <text x="120" y="252" class="box-title">Veri Kaynağı</text>
+  <text x="120" y="288" class="box-text">yfinance üzerinden</text>
+  <text x="120" y="316" class="box-text">BTC-USD tarihsel verisi</text>
+  <text x="120" y="344" class="small">başlangıç: 2020-01-01</text>
+
+  <rect x="510" y="205" width="300" height="165" class="box prep"/>
+  <text x="535" y="252" class="box-title">Ön İşleme</text>
+  <text x="535" y="288" class="box-text">Close fiyatı seçilir,</text>
+  <text x="535" y="316" class="box-text">MinMaxScaler ile</text>
+  <text x="535" y="344" class="box-text">0-1 aralığına çekilir</text>
+
+  <rect x="940" y="205" width="300" height="165" class="box window"/>
+  <text x="965" y="252" class="box-title">Pencereleme</text>
+  <text x="965" y="288" class="box-text">60 günlük geçmiş</text>
+  <text x="965" y="316" class="box-text">girdi dizisi yapılır</text>
+  <text x="965" y="344" class="small">X: 60 gün, y: sonraki gün</text>
+
+  <rect x="1370" y="205" width="285" height="165" class="box train"/>
+  <text x="1395" y="252" class="box-title">Eğitim Seti</text>
+  <text x="1395" y="288" class="box-text">veri %80 eğitim,</text>
+  <text x="1395" y="316" class="box-text">%20 test olarak</text>
+  <text x="1395" y="344" class="box-text">ayrılır</text>
+
+  <rect x="95" y="615" width="320" height="170" class="box train"/>
+  <text x="120" y="662" class="box-title">LSTM Eğitimi</text>
+  <text x="120" y="698" class="box-text">2 LSTM katmanı,</text>
+  <text x="120" y="726" class="box-text">Dropout(0.2), Dense(1)</text>
+  <text x="120" y="754" class="small">Adam + MSE, epoch: 10</text>
+
+  <rect x="545" y="615" width="310" height="170" class="box model"/>
+  <text x="570" y="662" class="box-title">Kaydedilen Model</text>
+  <text x="570" y="698" class="box-text">eğitim sonunda model</text>
+  <text x="570" y="726" class="box-text">tahmin için saklanır</text>
+  <text x="570" y="754" class="small">bitcoin_lstm_model.h5</text>
+
+  <rect x="985" y="615" width="310" height="170" class="box test"/>
+  <text x="1010" y="662" class="box-title">Test Tahmini</text>
+  <text x="1010" y="698" class="box-text">model.predict(X_test)</text>
+  <text x="1010" y="726" class="box-text">ile tahminler üretilir</text>
+  <text x="1010" y="754" class="small">inverse_transform: USD ölçeği</text>
+
+  <rect x="1370" y="615" width="300" height="170" class="box metric"/>
+  <text x="1395" y="662" class="box-title">Metrik ve Çıktı</text>
+  <text x="1395" y="698" class="box-text">RMSE, MAE hesaplanır;</text>
+  <text x="1395" y="726" class="box-text">gerçek fiyat-tahmin</text>
+  <text x="1395" y="754" class="box-text">grafiği çizilir</text>
+
+  <rect x="470" y="870" width="760" height="125" class="box output"/>
+  <text x="500" y="912" class="box-title">Tez Çıktıları</text>
+  <text x="500" y="947" class="box-text">eğitim kayıp grafiği, tahmin karşılaştırma grafiği,</text>
+  <text x="500" y="975" class="box-text">RMSE ve MAE değerleri</text>
+
+  <path d="M380 288 L510 288" class="line"/>
+  <path d="M810 288 L940 288" class="line"/>
+  <path d="M1240 288 L1370 288" class="line"/>
+  <path d="M1512 370 C1512 465 255 465 255 615" class="line"/>
+  <path d="M415 700 L545 700" class="line"/>
+  <path d="M855 700 L985 700" class="line"/>
+  <path d="M1295 700 L1370 700" class="line"/>
+  <path d="M700 785 C700 830 850 830 850 870" class="line dash"/>
+  <path d="M1520 785 C1520 830 1040 830 1040 870" class="line dash"/>
+</svg>
