@@ -135,7 +135,7 @@ bitcoin-ai-project/
 ## 🚀 Kurulum ve Çalıştırma
 
 ```bash
-git clone https://github.com/<kullanici-adi>/bitcoin-ai-project.git
+git clone https://github.com/sametnx/bitcoin-ai-project.git
 cd bitcoin-ai-project
 python -m venv venv
 venv\Scripts\activate        # Linux/Mac: source venv/bin/activate
